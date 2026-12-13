@@ -2,7 +2,7 @@
  "meta": {
   "setup": 1,
   "lastRun": "2026-12-13",
-  "offset": 738558499
+  "offset": 738558501
  },
  "state": {
   "owner": 7768290847,
@@ -27,10 +27,22 @@
     "sym": "ETH",
     "dir": "alti",
     "price": 70000
+   },
+   {
+    "id": 2,
+    "sym": "AVAX",
+    "dir": "alti",
+    "price": 270
+   },
+   {
+    "id": 3,
+    "sym": "SOL",
+    "dir": "alti",
+    "price": 2800
    }
   ],
   "threshold": 15,
   "moved": {},
-  "nextId": 2
+  "nextId": 4
  }
 }
