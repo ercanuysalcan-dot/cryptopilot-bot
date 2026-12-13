@@ -2,7 +2,7 @@
  "meta": {
   "setup": 1,
   "lastRun": "2026-12-13",
-  "offset": 738558495
+  "offset": 738558498
  },
  "state": {
   "owner": 7768290847,
@@ -21,9 +21,16 @@
    "ONDO": "ondo-finance",
    "HYPE": "hyperliquid"
   },
-  "alarms": [],
+  "alarms": [
+   {
+    "id": 1,
+    "sym": "ETH",
+    "dir": "alti",
+    "price": 70000
+   }
+  ],
   "threshold": 10,
   "moved": {},
-  "nextId": 1
+  "nextId": 2
  }
 }
