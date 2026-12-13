@@ -2,7 +2,7 @@
  "meta": {
   "setup": 1,
   "lastRun": "2026-12-13",
-  "offset": 738558498
+  "offset": 738558499
  },
  "state": {
   "owner": 7768290847,
@@ -29,7 +29,7 @@
     "price": 70000
    }
   ],
-  "threshold": 10,
+  "threshold": 15,
   "moved": {},
   "nextId": 2
  }
