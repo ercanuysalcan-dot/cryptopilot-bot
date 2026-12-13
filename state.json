@@ -1,6 +1,29 @@
 {
  "meta": {
   "setup": 1,
-  "lastRun": "2026-12-13"
+  "lastRun": "2026-12-13",
+  "offset": 738558495
+ },
+ "state": {
+  "owner": 7768290847,
+  "coins": {
+   "BTC": "bitcoin",
+   "ETH": "ethereum",
+   "SOL": "solana",
+   "LINK": "chainlink",
+   "AAVE": "aave",
+   "AVAX": "avalanche-2",
+   "SUI": "sui",
+   "XRP": "ripple",
+   "EIGEN": "eigenlayer",
+   "HNT": "helium",
+   "NEAR": "near",
+   "ONDO": "ondo-finance",
+   "HYPE": "hyperliquid"
+  },
+  "alarms": [],
+  "threshold": 10,
+  "moved": {},
+  "nextId": 1
  }
 }
