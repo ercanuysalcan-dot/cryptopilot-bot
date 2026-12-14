@@ -2,7 +2,7 @@
  "meta": {
   "setup": 1,
   "lastRun": "2026-12-14",
-  "offset": 738558502
+  "offset": 738558503
  },
  "state": {
   "owner": 7768290847,
@@ -42,6 +42,7 @@
    }
   ],
   "threshold": 10,
+  "moveDir": "down",
   "moved": {},
   "nextId": 4
  }
