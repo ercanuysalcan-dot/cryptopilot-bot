@@ -13,7 +13,7 @@ const CG = 'https://api.coingecko.com/api/v3';
 /* ---------- Veri ---------- */
 async function load(env) {
   const s = await env.DB.get('state', 'json');
-  return Object.assign({ owner: null, coins: Object.assign({}, DEFAULT_COINS), alarms: [], threshold: 10, moved: {}, nextId: 1 }, s || {});
+  return Object.assign({ owner: null, coins: Object.assign({}, DEFAULT_COINS), alarms: [], threshold: 10, moveDir: 'both', moved: {}, nextId: 1 }, s || {});
 }
 const save = (env, s) => env.DB.put('state', JSON.stringify(s));
 
@@ -51,10 +51,12 @@ async function check(env) {
     const day = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
     for (const sym in s.coins) {
       const d = p.data[s.coins[sym]]; if (!d || d.ch == null || Math.abs(d.ch) < s.threshold) continue;
+      if (s.moveDir === 'down' && d.ch > 0) continue;
+      if (s.moveDir === 'up' && d.ch < 0) continue;
       const key = sym + (d.ch > 0 ? '+' : '-') + day;
       if (s.moved[key]) continue;
       s.moved[key] = 1; changed = true;
-      msgs.push(`${d.ch > 0 ? '🚀' : '⚠️'} <b>${sym}</b> 24 saatte <b>${pct(d.ch)}</b>\nFiyat: ${tl(d.try)}`);
+      msgs.push(d.ch > 0 ? `🚀 <b>${sym}</b> 24 saatte <b>${pct(d.ch)}</b> yükseldi\nFiyat: ${tl(d.try)}` : `📉 <b>${sym}</b> 24 saatte <b>${pct(d.ch)}</b> düştü\nFiyat: ${tl(d.try)}`);
     }
     for (const k in s.moved) if (!k.endsWith(day)) { delete s.moved[k]; changed = true; }
   }
@@ -75,7 +77,8 @@ const HELP = `<b>CryptoPilot Bot</b> 🤖
 /fiyat — tüm fiyatlar (/fiyat ETH)
 /takip — takip edilen coinler
 /ekle PEPE — coin ekle · /cikar PEPE — çıkar
-/esik 10 — 24s %10 hareketlerde haber ver (0 = kapalı)
+/esik 10 düşüş — sadece %10+ düşüşlerde haber ver
+/esik 10 — düşüş ve yükselişte · /esik 0 — kapalı
 
 Bot 5-15 dakikada bir uyanır; komutlara ve fiyat uyarılarına bu süre içinde cevap verir. Fiyatlar ₺ cinsindendir.`;
 
@@ -138,7 +141,7 @@ async function onUpdate(upd, env) {
       + `\n\n<i>${p.stale ? '⚠ Son kayıtlı fiyatlar · ' : ''}${new Date(p.ts).toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' })}</i>`);
   }
 
-  if (cmd === 'takip') return reply('<b>Takip edilen coinler</b>\n' + Object.keys(s.coins).join(', ') + `\n\n24s hareket eşiği: ${s.threshold ? '%' + s.threshold : 'kapalı'}`);
+  if (cmd === 'takip') return reply('<b>Takip edilen coinler</b>\n' + Object.keys(s.coins).join(', ') + `\n\n24s hareket eşiği: ${s.threshold ? '%' + s.threshold + ' (' + dirName(s.moveDir) + ')' : 'kapalı'}`);
 
   if (cmd === 'ekle') {
     const sym = (args[0] || '').toUpperCase(); if (!sym) return reply('Örnek: /ekle PEPE');
@@ -160,9 +163,11 @@ async function onUpdate(upd, env) {
   }
 
   if (cmd === 'esik') {
-    const v = num(args[0]); if (!(v >= 0) || v > 100) return reply('Örnek: /esik 10  (kapatmak için /esik 0)');
+    const v = num(args[0]); if (!(v >= 0) || v > 100) return reply('Örnek: /esik 10 düşüş  (kapatmak için /esik 0)');
+    const w = norm(args[1] || '');
+    if (w.startsWith('dus')) s.moveDir = 'down'; else if (w.startsWith('yuk')) s.moveDir = 'up'; else if (w) s.moveDir = 'both'; else if (!s.moveDir) s.moveDir = 'both';
     s.threshold = v; await save(env, s);
-    return reply(v ? `✅ 24 saatte %${v} ve üzeri hareketlerde haber vereceğim.` : '✅ Büyük hareket uyarıları kapatıldı.');
+    return reply(v ? `✅ 24 saatte %${v} ve üzeri <b>${dirName(s.moveDir)}</b> olunca haber vereceğim.` : '✅ Büyük hareket uyarıları kapatıldı.');
   }
 
   return reply('Komutu anlamadım. /yardim yazın.');
@@ -174,6 +179,7 @@ async function tg(env, method, body) {
   return r.json().catch(() => null);
 }
 const send = (env, chat, text) => tg(env, 'sendMessage', { chat_id: chat, text, parse_mode: 'HTML', disable_web_page_preview: true });
+function dirName(d) { return d === 'down' ? 'düşüş' : d === 'up' ? 'yükseliş' : 'düşüş ve yükseliş'; }
 function norm(s) { return String(s).toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g'); }
 function num(v) {
   let s = String(v == null ? '' : v).trim().replace(/[₺\s]|tl$/gi, '');
