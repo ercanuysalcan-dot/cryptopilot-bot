@@ -23,12 +23,6 @@
   },
   "alarms": [
    {
-    "id": 1,
-    "sym": "ETH",
-    "dir": "alti",
-    "price": 70000
-   },
-   {
     "id": 2,
     "sym": "AVAX",
     "dir": "alti",
