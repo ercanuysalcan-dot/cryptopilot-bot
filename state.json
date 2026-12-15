@@ -39,12 +39,6 @@
     "sym": "SOL",
     "dir": "alti",
     "price": 2800
-   },
-   {
-    "id": 4,
-    "sym": "ETH",
-    "dir": "alti",
-    "price": 70500
    }
   ],
   "threshold": 10,
