@@ -37,9 +37,7 @@
   ],
   "threshold": 10,
   "moveDir": "down",
-  "moved": {
-   "NEAR-2026-12-15": 1
-  },
+  "moved": {},
   "nextId": 6
  }
 }
