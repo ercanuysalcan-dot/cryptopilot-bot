@@ -2,7 +2,7 @@
  "meta": {
   "setup": 1,
   "lastRun": "2026-12-15",
-  "offset": 738558504
+  "offset": 738558505
  },
  "state": {
   "owner": 7768290847,
@@ -39,6 +39,12 @@
     "sym": "SOL",
     "dir": "alti",
     "price": 2800
+   },
+   {
+    "id": 5,
+    "sym": "ETH",
+    "dir": "alti",
+    "price": 69500
    }
   ],
   "threshold": 10,
@@ -46,6 +52,6 @@
   "moved": {
    "NEAR-2026-12-15": 1
   },
-  "nextId": 5
+  "nextId": 6
  }
 }
