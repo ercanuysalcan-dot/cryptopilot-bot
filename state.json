@@ -27,12 +27,6 @@
     "sym": "AVAX",
     "dir": "alti",
     "price": 270
-   },
-   {
-    "id": 3,
-    "sym": "SOL",
-    "dir": "alti",
-    "price": 2800
    }
   ],
   "threshold": 10,
