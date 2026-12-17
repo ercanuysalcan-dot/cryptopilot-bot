@@ -2,7 +2,7 @@
  "meta": {
   "setup": 1,
   "lastRun": "2026-12-17",
-  "offset": 738558506
+  "offset": 738558507
  },
  "state": {
   "owner": 7768290847,
@@ -27,11 +27,17 @@
     "sym": "AVAX",
     "dir": "alti",
     "price": 270
+   },
+   {
+    "id": 6,
+    "sym": "LINK",
+    "dir": "alti",
+    "price": 340
    }
   ],
   "threshold": 9,
   "moveDir": "down",
   "moved": {},
-  "nextId": 6
+  "nextId": 7
  }
 }
