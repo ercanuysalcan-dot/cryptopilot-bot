@@ -2,7 +2,7 @@
  "meta": {
   "setup": 1,
   "lastRun": "2026-12-17",
-  "offset": 738558507
+  "offset": 738558508
  },
  "state": {
   "owner": 7768290847,
@@ -33,11 +33,17 @@
     "sym": "LINK",
     "dir": "alti",
     "price": 340
+   },
+   {
+    "id": 7,
+    "sym": "AAVE",
+    "dir": "alti",
+    "price": 4255
    }
   ],
   "threshold": 9,
   "moveDir": "down",
   "moved": {},
-  "nextId": 7
+  "nextId": 8
  }
 }
