@@ -49,7 +49,9 @@
   ],
   "threshold": 10,
   "moveDir": "down",
-  "moved": {},
+  "moved": {
+   "ONDO-2026-12-20": 1
+  },
   "nextId": 9
  }
 }
