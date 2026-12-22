@@ -49,10 +49,7 @@
   ],
   "threshold": 10,
   "moveDir": "down",
-  "moved": {
-   "EIGEN-2026-12-22": 1,
-   "ONDO-2026-12-22": 1
-  },
+  "moved": {},
   "nextId": 9
  }
 }
