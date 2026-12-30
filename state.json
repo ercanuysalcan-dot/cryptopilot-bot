@@ -2,7 +2,7 @@
  "meta": {
   "setup": 1,
   "lastRun": "2026-12-30",
-  "offset": 738558510
+  "offset": 738558511
  },
  "state": {
   "owner": 7768290847,
@@ -45,11 +45,17 @@
     "sym": "LINK",
     "dir": "alti",
     "price": 340
+   },
+   {
+    "id": 9,
+    "sym": "ETH",
+    "dir": "alti",
+    "price": 80000
    }
   ],
   "threshold": 10,
   "moveDir": "down",
   "moved": {},
-  "nextId": 9
+  "nextId": 10
  }
 }
