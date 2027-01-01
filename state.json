@@ -45,12 +45,6 @@
     "sym": "LINK",
     "dir": "alti",
     "price": 340
-   },
-   {
-    "id": 9,
-    "sym": "ETH",
-    "dir": "alti",
-    "price": 80000
    }
   ],
   "threshold": 10,
