@@ -50,7 +50,8 @@
   "threshold": 10,
   "moveDir": "down",
   "moved": {
-   "EIGEN-2027-01-02": 1
+   "EIGEN-2027-01-02": 1,
+   "NEAR-2027-01-02": 1
   },
   "nextId": 10
  }
